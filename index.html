@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKR Alumni Platform</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+        header h2 {
+            font-size: 1.5rem;
+            margin: 10px 0 0;
+        }
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2rem;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .content {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 1000;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        /* Admin login dot */
+        .admin-dot {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="notification" class="notification">You have signed up successfully!</div>
+    <header>
+        <h1>PKR ARTS COLLEGE FOR WOMEN</h1>
+        <h2>Re-Accredited with 'A' Grade By NAAC | 4th place in state level | MBA,MCA Programmes -AICTE Approved</h2>
+        <a href="admin-login.html">
+            <div class="admin-dot"></div>
+        </a>
+    </header>
+    <nav>
+        <a href="about.html">About College</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="login.html">Login</a>
+	<a href="#" class="nav-link" id="gallery-tab">Gallery</a>
+        <a href="rating.php">Rating Page</a>
+    </nav>
+    <div class="content">
+        <h3>Welcome to PKR Alumni Platform</h3>
+        <p>Here, alumni can connect, share experiences, and celebrate the success of PKR Arts College for Women. Explore our facilities, achievements, and join the network of proud alumni.</p>
+    </div>
+    <footer>
+        <p>Follow us: 
+            <a href="https://www.instagram.com/pkr_arts_college/?hl=en" style="color: white;">Instagram</a> | 
+            <a href="http://www.youtube.com/@p.k.r.artscollegeforwomeng9065" style="color: white;">YouTube</a> | 
+            <a href="https://in.linkedin.com/company/pkr-arts-college-for-women" style="color: white;">LinkedIn</a> | 
+            <a href="https://www.pkrarts.org" style="color: white;">Official-Google</a>
+        </p>
+    </footer>
+ <script>
+        document.getElementById("gallery-tab").addEventListener("click", function () {
+            window.location.href = "https://www.google.com/search?sca_esv=c731c32fa5861f61&sxsrf=AHTn8zo6G_C1aVZ5cPsSJ_jj2T3cQ89pow:1739700568243&q=PKR+college+gallery&udm=2";
+        });
+    </script>
+    <script>
+        function showNotification() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === '1') {
+                const notification = document.getElementById('notification');
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+        }
+        window.onload = showNotification;
+    </script>
+</body>
+</html>

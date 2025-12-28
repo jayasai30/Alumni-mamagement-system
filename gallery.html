@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKR Arts College</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #004080;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+        }
+
+        nav {
+            background: #ddd;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            font-size: 18px;
+            color: black;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PKR Arts College</h1>
+    </header>
+
+    <nav>
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+        <a href="#" class="nav-link" id="gallery-tab">Gallery</a>
+    </nav>
+
+    <script>
+        document.getElementById("gallery-tab").addEventListener("click", function () {
+            window.location.href = "https://www.google.com/search?sca_esv=c731c32fa5861f61&sxsrf=AHTn8zo6G_C1aVZ5cPsSJ_jj2T3cQ89pow:1739700568243&q=PKR+college+gallery&udm=2";
+        });
+    </script>
+
+</body>
+</html>

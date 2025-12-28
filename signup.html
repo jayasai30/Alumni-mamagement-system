@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Signup</title>
+    <style>        
+        body {
+            font-family: Arial, sans-serif;
+            background: url('i3.JFIF') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: rgba(0, 51, 160, 0.8); /* Pepsi Blue Transparent */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid white;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        select {
+            background: #0033A0; /* Pepsi Blue */
+            color: white;
+            cursor: pointer;
+        }
+        select option {
+            background: #0033A0;
+            color: white;
+        }
+        button {
+            background-color: #FF4500; /* Contrast Orange */
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #E63900;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Alumni Signup</h2>
+    <form action="alumni_register.php" method="POST" enctype="multipart/form-data">
+        <label>Full Name *</label>
+        <input type="text" name="full_name" required>
+
+        <label>Location *</label>
+        <input type="text" name="location" required>
+
+        <label>Education Status *</label>
+        <select name="degree" required>
+            <option value="">Select...</option>
+            <optgroup label="Arts">
+                <option value="B.A. English Literature">B.A. (English Literature)</option>
+                <option value="B.A. Tamil Literature">B.A. (Tamil Literature)</option>
+            </optgroup>
+            <optgroup label="Science">
+                <option value="B.Sc. Computer Science">B.Sc. (Computer Science)</option>
+                <option value="B.Sc. Physics">B.Sc. (Physics)</option>
+                <option value="B.Sc. Maths">B.Sc. (Maths)</option>
+                <option value="B.Sc. Cyber Security">B.Sc. (Cyber Security)</option>
+                <option value="B.Sc. Information Technology">B.Sc. (Information Technology)</option>
+                <option value="B.Sc. AI & ML">B.Sc. (AI & ML)</option>
+            </optgroup>
+            <optgroup label="Business">
+                <option value="B.Com. Commerce">B.Com. (Commerce)</option>
+                <option value="B.Com. CA">B.Com. (CA)</option>
+                <option value="B.Com. Professional Accounting">B.Com. (Professional Accounting)</option>
+                <option value="B.Com. IT">B.Com. (IT)</option>
+                <option value="B.B.A. Business Management">B.B.A. (Business Management)</option>
+            </optgroup>
+            <optgroup label="Other">
+                <option value="B.C.A.">B.C.A.</option>
+                <option value="M.C.A.">M.C.A.</option>
+                <option value="M.B.A.">M.B.A.</option>
+            </optgroup>
+        </select>
+
+        <label>Year of Graduation *</label>
+        <input type="number" name="grad_year" required>
+
+        <label>Current Status *</label>
+        <select name="status" id="status" onchange="toggleFields()" required>
+            <option value="">Select...</option>
+            <option value="Employed">Employed</option>
+            <option value="Unemployed">Unemployed</option>
+            <option value="Higher Education">Higher Education</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <div id="job_details" class="hidden">
+            <label>Job Role</label>
+            <input type="text" name="job_role">
+
+            <label>Company Name</label>
+            <input type="text" name="company_name">
+
+            <label>Company Location</label>
+            <input type="text" name="company_location">
+        </div>
+
+        <div id="higher_education_details" class="hidden">
+            <label>Institution Name</label>
+            <input type="text" name="institution_name">
+
+            <label>Course Name</label>
+            <input type="text" name="course_name">
+
+            <label>Expected Completion Year</label>
+            <input type="number" name="completion_year">
+        </div>
+
+        <div id="other_details" class="hidden">
+            <label>Please Specify</label>
+            <input type="text" name="other_specify">
+        </div>
+
+        <label>Phone Number *</label>
+        <input type="text" name="phone" required>
+
+        <label>Email *</label>
+        <input type="email" name="email" required>
+
+        <label>Password *</label>
+        <input type="password" name="password" required>
+
+        <label>Objective/Goal</label>
+        <textarea name="objective"></textarea>
+
+        <label>LinkedIn Profile</label>
+        <input type="url" name="linkedin">
+
+        <label>Photo Upload *</label>
+        <input type="file" name="photo" required>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+function toggleFields() {
+    var status = document.getElementById("status").value;
+    document.getElementById("job_details").classList.add("hidden");
+    document.getElementById("higher_education_details").classList.add("hidden");
+    document.getElementById("other_details").classList.add("hidden");
+
+    if (status === "Employed") {
+        document.getElementById("job_details").classList.remove("hidden");
+    } else if (status === "Higher Education") {
+        document.getElementById("higher_education_details").classList.remove("hidden");
+    } else if (status === "Other") {
+        document.getElementById("other_details").classList.remove("hidden");
+    }
+}
+</script>
+
+</body>
+</html>

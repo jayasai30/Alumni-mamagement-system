@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PKR Alumni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background: #e0e0e5; /* Professional light grey */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .header {
+            text-align: center;
+            background: #1E3A8A; /* Dark blue */
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            position: absolute;
+            top: 0;
+        }
+        .container {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-top: 80px; /* Space below the header */
+        }
+        h2 {
+            color: #1E3A8A; /* Dark blue */
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+        }
+        .approve {
+            background: #007bff; /* Blue */
+            color: white;
+        }
+        .approve:hover {
+            background: #0056b3;
+        }
+        .ratings {
+            background: #28a745; /* Green */
+            color: white;
+        }
+        .ratings:hover {
+            background: #1e7e34;
+        }
+        .list {
+            background: #ffc107; /* Yellow */
+            color: black;
+        }
+        .list:hover {
+            background: #d39e00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Manually added heading instead of header.php -->
+    <div class="header">PKR Arts College for Women - Admin Dashboard</div>
+
+    <!-- Admin Dashboard -->
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+        <button class="btn approve" onclick="location.href='approve_alumni.php'">📜 Approve Alumni</button>
+        <button class="btn ratings" onclick="location.href='admin_approval.php'">⭐ Alumni Ratings</button>
+        <button class="btn list" onclick="location.href='ad_al_list.php'">📋 Registered Alumni</button>
+    </div>
+
+</body>
+</html>
